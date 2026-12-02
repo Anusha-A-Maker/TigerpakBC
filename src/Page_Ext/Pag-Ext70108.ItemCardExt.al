@@ -20,19 +20,19 @@ pageextension
 
         }
 
-        addafter(Classification) //Tommy Request - 18/09/2026
-        {
-            field("Exclude-Plytix"; Rec."Exclude-Plytix")
-            {
-                ApplicationArea = All;
-                Caption = 'Exclude-Plytix';
-                ToolTip = 'Exclude-Plytix';
-                Editable = true;
-                Enabled = true;
-                Visible = true;
+        // addafter(Classification) //Tommy Request - 18/09/2026
+        // {
+        //     field("Exclude-Plytix"; Rec."Exclude-Plytix")
+        //     {
+        //         ApplicationArea = All;
+        //         Caption = 'Exclude-Plytix';
+        //         ToolTip = 'Exclude-Plytix';
+        //         Editable = true;
+        //         Enabled = true;
+        //         Visible = true;
 
-            }
-        }
+        //     }
+        // }
 
         addbefore("VAT Prod. Posting Group")
         {
