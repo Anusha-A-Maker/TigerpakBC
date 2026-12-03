@@ -233,6 +233,12 @@ tableextension 70100 "Sales Header T-Ext" extends "Sales Header"
             DataClassification = CustomerContent;
         }
 
+        field(70412; "Claude Description"; Blob)
+        {
+            Caption = 'Claude Description';
+            DataClassification = CustomerContent;
+        }
+
     }
 
 

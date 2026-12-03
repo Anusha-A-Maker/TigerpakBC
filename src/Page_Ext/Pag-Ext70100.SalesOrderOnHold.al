@@ -30,6 +30,15 @@ pageextension 70100 SalesHeader_OnHold extends "Sales Order"
                 Editable = false;
             }
         }
+        addafter("Work Description")
+        {
+            field("Claude Description"; Rec."Claude Description")
+            {
+                ApplicationArea = All;
+                Importance = Additional;
+                MultiLine = true;
+            }
+        }
 
         modify("Ship-to Post code")
         {
