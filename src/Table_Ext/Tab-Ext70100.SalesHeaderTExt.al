@@ -153,6 +153,11 @@ tableextension 70100 "Sales Header T-Ext" extends "Sales Header"
             Caption = 'WHSE Shipment Created By';
             DataClassification = CustomerContent;
         }
+        field(70410; "Claude Description"; Blob)
+        {
+            Caption = 'Claude Description';
+            DataClassification = CustomerContent;
+        }
     }
     procedure UpdateTPUnitCostNew(): Boolean
     var

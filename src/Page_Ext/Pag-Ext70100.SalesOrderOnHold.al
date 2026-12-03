@@ -32,6 +32,15 @@ pageextension 70100 SalesOrder_OnHold extends "Sales Order"
                 Editable = false;
             }
         }
+        addafter("Work Description")
+        {
+            field("Claude Description"; Rec."Claude Description")
+            {
+                ApplicationArea = All;
+                Importance = Additional;
+                MultiLine = true;
+            }
+        }
 
         modify("Ship-to Address")  //Commented beacause of Shipping state vs Warehouse Location logic is enough and working fine - Tommy
 
