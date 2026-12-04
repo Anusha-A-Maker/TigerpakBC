@@ -2,7 +2,7 @@
   "id": "2cc9585b-d11d-4b9c-b39e-b8558554e040",
   "name": "Tigerpak-BC",
   "publisher": "Tigerpak",
-  "version": "26.12.04.02",
+  "version": "26.12.04.03",
   "brief": "",
   "target": "Cloud",
   "description": "",
@@ -12,6 +12,7 @@
   "url": "",
   "logo": "",
   "dependencies": [
+
     {
     "id" : "c4bae218-fc58-4850-a39e-60a59373688f",
     "name" : "Tigerpak-Base",
@@ -56,7 +57,7 @@
     {
       "id" : "6da8dd2f-e698-461f-9147-8e404244dd85",
       "name" : " Continia Document Capture",
-      "version" : "29.1.0.246775",
+      "version" : "29.1.1.254656",
       "publisher" : "Continia Software"
       }
   
