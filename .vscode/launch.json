@@ -1,28 +1,51 @@
+// {
+//     "version": "0.2.0",
+//     "configurations": [
+//         {
+//             "name": "snapshotInitialize: Microsoft production cloud",
+//             "type": "al",
+//             "request": "snapshotInitialize",
+//             "environmentType": "Production",
+//             "environmentName": "production",
+//             "breakOnNext": "WebClient",
+//             "userId": "ANUSHA.ALLENKI",
+//             "executionContext": "DebugAndProfile"
+//         },
+//         {
+//             "name": "Microsoft cloud sandbox",
+//             "request": "launch",
+//             "type": "al",
+//             "environmentType": "Sandbox",
+//             "environmentName": "sandbox",
+//             "startupObjectId": 22,
+//             "startupObjectType": "Page",
+//             "breakOnError": "All",
+//             "launchBrowser": true,
+//             "enableLongRunningSqlStatements": true,
+//             "enableSqlInformationDebugger": true
+//         }
+//     ]
+// }
+
 {
     "version": "0.2.0",
     "configurations": [
-        {
-            "name": "snapshotInitialize: Microsoft production cloud",
-            "type": "al",
-            "request": "snapshotInitialize",
-            "environmentType": "Production",
-            "environmentName": "production",
-            "breakOnNext": "WebClient",
-            "userId": "ANUSHA.ALLENKI",
-            "executionContext": "DebugAndProfile"
-        },
-        {
-            "name": "Microsoft cloud sandbox",
+        
+         {
+            "name": "Sandbox-Test",
             "request": "launch",
             "type": "al",
             "environmentType": "Sandbox",
-            "environmentName": "sandbox",
+            "environmentName": "Prod-Backup-260519022453",
+            "tenant": "a550520b-18c7-499d-99b4-2437253d6e83",
             "startupObjectId": 22,
             "startupObjectType": "Page",
             "breakOnError": "All",
             "launchBrowser": true,
             "enableLongRunningSqlStatements": true,
-            "enableSqlInformationDebugger": true
+            "enableSqlInformationDebugger": true,            
+            "usePublicURLFromServer": true,
+            "schemaUpdateMode": "ForceSync"
         }
     ]
 }
