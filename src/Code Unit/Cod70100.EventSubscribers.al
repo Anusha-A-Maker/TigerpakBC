@@ -31,7 +31,7 @@ codeunit 70100 "EventSubscribers1"
        (SalesInvoiceHeader."Posting Description" <> xSalesInvoiceHeader."Posting Description") or (SalesInvoiceHeader."Promised Pay Date" <> xSalesInvoiceHeader."Promised Pay Date") or
        (SalesInvoiceHeader."Dispute Status" <> xSalesInvoiceHeader."Dispute Status") or (SalesInvoiceHeader."Payment Method Code" <> xSalesInvoiceHeader."Payment Method Code") or
        (SalesInvoiceHeader."Payment Reference" <> xSalesInvoiceHeader."Payment Reference") or (SalesInvoiceHeader."Company Bank Account Code" <> xSalesInvoiceHeader."Company Bank Account Code");
-       
+
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales Inv. Header - Edit", OnRunOnBeforeAssignValues, '', false, false)]
@@ -322,6 +322,22 @@ codeunit 70100 "EventSubscribers1"
         end;
     end;
 
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterSalesInvHeaderInsert, '', true, true)]
+    local procedure OnAfterSalesInvHeaderInsert(var SalesInvHeader: Record "Sales Invoice Header"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; WhseShip: Boolean; WhseReceive: Boolean; var TempWhseShptHeader: Record "Warehouse Shipment Header"; var TempWhseRcptHeader: Record "Warehouse Receipt Header"; PreviewMode: Boolean)
+    var
+        ClaudeDescriptionInStream: InStream;
+        ClaudeDescriptionOutStream: OutStream;
+    begin
+        if PreviewMode then
+            exit;
+
+        SalesHeader.CalcFields("Claude Description");
+        SalesHeader."Claude Description".CreateInStream(ClaudeDescriptionInStream, TextEncoding::UTF8);
+        SalesInvHeader."Claude Description".CreateOutStream(ClaudeDescriptionOutStream, TextEncoding::UTF8);
+        CopyStream(ClaudeDescriptionOutStream, ClaudeDescriptionInStream);
+        SalesInvHeader.Modify();
+    end;
+
 
     [EventSubscriber(ObjectType::Codeunit, codeunit::"Sales-Post", OnAfterPostSalesDoc, '', true, true)]
     local procedure OnAfterPostSalesDoc(var SalesHeader: Record "Sales Header"; var GenJnlPostLine: Codeunit "Gen. Jnl.-Post Line"; SalesShptHdrNo: Code[20]; RetRcpHdrNo: Code[20]; SalesInvHdrNo: Code[20]; SalesCrMemoHdrNo: Code[20]; CommitIsSuppressed: Boolean; InvtPickPutaway: Boolean; var CustLedgerEntry: Record "Cust. Ledger Entry"; WhseShip: Boolean; WhseReceiv: Boolean; PreviewMode: Boolean)
@@ -349,6 +365,8 @@ codeunit 70100 "EventSubscribers1"
         reportselection: Record "Report Selections";
         EmailBody: Text;
         subject: Text[100];
+
+
     begin
         SalesCrMemoHeader2.reset;
         SalesCrMemoHeader2.SetFilter("No.", SalesCrMemoHdrNo);

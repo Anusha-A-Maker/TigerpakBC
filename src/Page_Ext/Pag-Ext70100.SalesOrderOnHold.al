@@ -34,11 +34,22 @@ pageextension 70100 SalesOrder_OnHold extends "Sales Order"
         }
         addafter("Work Description")
         {
-            field("Claude Description"; Rec."Claude Description")
+            field("Claude Description"; ClaudeDescription)
             {
                 ApplicationArea = All;
-                Importance = Additional;
+                //Importance = Additional;
                 MultiLine = true;
+                Editable = True;
+
+                trigger OnValidate()
+                var
+                    ClaudeDescriptionOutStream: OutStream;
+                begin
+                    Clear(Rec."Claude Description");
+                    Rec."Claude Description".CreateOutStream(ClaudeDescriptionOutStream, TextEncoding::UTF8);
+                    ClaudeDescriptionOutStream.WriteText(ClaudeDescription);
+                    Rec.Modify();
+                end;
             }
         }
 
@@ -54,11 +65,30 @@ pageextension 70100 SalesOrder_OnHold extends "Sales Order"
             end;
         }
 
-
     }
 
+    trigger OnAfterGetRecord()
+    begin
+        LoadClaudeDescription();
+    end;
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        LoadClaudeDescription();
+    end;
 
+    var
+        ClaudeDescription: Text;
 
+    local procedure LoadClaudeDescription()
+    var
+        ClaudeDescriptionInStream: InStream;
+        TypeHelper: Codeunit "Type Helper";
+    begin
+        Clear(ClaudeDescription);
+        Rec.CalcFields("Claude Description");
+        Rec."Claude Description".CreateInStream(ClaudeDescriptionInStream, TextEncoding::UTF8);
+        ClaudeDescription := TypeHelper.TryReadAsTextWithSepAndFieldErrMsg(ClaudeDescriptionInStream, TypeHelper.LFSeparator(), 'Claude Description');
+    end;
 }
 

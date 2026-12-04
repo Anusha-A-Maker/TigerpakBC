@@ -16,6 +16,24 @@ pageextension 70137 "Posted Sales Invoice Ext" extends "Posted Sales Invoice"
                 ToolTip = 'Specifies the user that created the warehouse shipment for the posted sales invoice.';
             }
         }
+        addafter("Work Description")
+        {
+            field("Claude Description"; ClaudeDescription)
+            {
+                ApplicationArea = All;
+                Importance = Additional;
+                MultiLine = true;
+                trigger OnValidate()
+                var
+                    ClaudeDescriptionOutStream: OutStream;
+                begin
+                    Clear(Rec."Claude Description");
+                    Rec."Claude Description".CreateOutStream(ClaudeDescriptionOutStream, TextEncoding::UTF8);
+                    ClaudeDescriptionOutStream.WriteText(ClaudeDescription);
+                    Rec.Modify();
+                end;
+            }
+        }
     }
 
     // actions
@@ -42,7 +60,8 @@ pageextension 70137 "Posted Sales Invoice Ext" extends "Posted Sales Invoice"
     //     }
     // }
 
-
+    var
+        ClaudeDescription: Text;
 
 
 }
