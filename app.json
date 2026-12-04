@@ -49,14 +49,14 @@
     {
       "id" : "d36f1fab-93da-4ce2-8393-f683804f236d",
       "name" : "IA D365 BC Pages_1002",
-      "version" : "2.0.14.4",
+      "version" : "3.0.3.0",
       "publisher" : "Netstock"
       }
 ,
     {
       "id" : "6da8dd2f-e698-461f-9147-8e404244dd85",
       "name" : " Continia Document Capture",
-      "version" : "28.6.0.393760",
+      "version" : "29.1.0.246775",
       "publisher" : "Continia Software"
       }
   
