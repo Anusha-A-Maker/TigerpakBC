@@ -36,7 +36,7 @@
             "request": "launch",
             "type": "al",
             "environmentType": "Sandbox",
-            "environmentName": "Prod-Backup-260519022453",
+            "environmentName": "Sandbox",
             "tenant": "a550520b-18c7-499d-99b4-2437253d6e83",
             "startupObjectId": 22,
             "startupObjectType": "Page",
