@@ -322,20 +322,16 @@ codeunit 70100 "EventSubscribers1"
         end;
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnAfterSalesInvHeaderInsert, '', true, true)]
-    local procedure OnAfterSalesInvHeaderInsert(var SalesInvHeader: Record "Sales Invoice Header"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; WhseShip: Boolean; WhseReceive: Boolean; var TempWhseShptHeader: Record "Warehouse Shipment Header"; var TempWhseRcptHeader: Record "Warehouse Receipt Header"; PreviewMode: Boolean)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnInsertInvoiceHeaderOnAfterSalesInvHeaderTransferFields, '', false, false)]
+    local procedure OnAfterSalesInvHeaderTransferFields(var SalesHeader: Record "Sales Header"; var SalesInvoiceHeader: Record "Sales Invoice Header")
     var
         ClaudeDescriptionInStream: InStream;
         ClaudeDescriptionOutStream: OutStream;
     begin
-        if PreviewMode then
-            exit;
-
         SalesHeader.CalcFields("Claude Description");
         SalesHeader."Claude Description".CreateInStream(ClaudeDescriptionInStream, TextEncoding::UTF8);
-        SalesInvHeader."Claude Description".CreateOutStream(ClaudeDescriptionOutStream, TextEncoding::UTF8);
+        SalesInvoiceHeader."Claude Description".CreateOutStream(ClaudeDescriptionOutStream, TextEncoding::UTF8);
         CopyStream(ClaudeDescriptionOutStream, ClaudeDescriptionInStream);
-        SalesInvHeader.Modify();
     end;
 
 
