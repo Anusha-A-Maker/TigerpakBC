@@ -62,6 +62,11 @@ tableextension 70114 "Sales Invoice Header TExt" extends "Sales Invoice Header"
         {
             Caption = 'Package Tracking No.';
         }
+        field(70410; "Claude Description"; Blob)
+        {
+            Caption = 'Claude Description';
+            DataClassification = CustomerContent;
+        }
 
     }
 

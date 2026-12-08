@@ -284,8 +284,10 @@ codeunit 70100 "EventSubscribers1"
                 SalesInvoiceline2.Modify();
             until SalesInvoiceline2.Next() = 0;
 
-
-
+        Salesinvoiceheader2.SetRange("Order No.", SalesHeader."No.");
+        if Salesinvoiceheader2.Findfirst() then begin
+            Salesheader."Claude Description" := Salesinvoiceheader2."Claude Description";
+        end;
     end;
 
     procedure UpdatePickDuration()
@@ -309,7 +311,17 @@ codeunit 70100 "EventSubscribers1"
         window.Close();
     end;
 
-
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", OnInsertInvoiceHeaderOnAfterSalesInvHeaderTransferFields, '', false, false)]
+    local procedure OnAfterSalesInvHeaderTransferFields(var SalesHeader: Record "Sales Header"; var SalesInvoiceHeader: Record "Sales Invoice Header")
+    var
+        ClaudeDescriptionInStream: InStream;
+        ClaudeDescriptionOutStream: OutStream;
+    begin
+        SalesHeader.CalcFields("Claude Description");
+        SalesHeader."Claude Description".CreateInStream(ClaudeDescriptionInStream, TextEncoding::UTF8);
+        SalesInvoiceHeader."Claude Description".CreateOutStream(ClaudeDescriptionOutStream, TextEncoding::UTF8);
+        CopyStream(ClaudeDescriptionOutStream, ClaudeDescriptionInStream);
+    end;
 
     [EventSubscriber(ObjectType::Codeunit, codeunit::"Sales-Post", OnAfterSalesCrMemoHeaderInsert, '', true, true)]
     local procedure OnAfterSalesCrMemoHeaderInsert(var SalesCrMemoHeader: Record "Sales Cr.Memo Header"; SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; WhseShip: Boolean; WhseReceive: Boolean; var TempWhseShptHeader: Record "Warehouse Shipment Header"; var TempWhseRcptHeader: Record "Warehouse Receipt Header")
