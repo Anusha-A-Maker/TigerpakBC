@@ -1,6 +1,7 @@
 namespace ALProject.ALProject;
 
 using Microsoft.Sales.History;
+using System.Reflection;
 
 pageextension 70137 "Posted Sales Invoice Ext" extends "Posted Sales Invoice"
 {
@@ -60,9 +61,29 @@ pageextension 70137 "Posted Sales Invoice Ext" extends "Posted Sales Invoice"
     //     }
     // }
 
+    trigger OnAfterGetRecord()
+    begin
+        LoadClaudeDescription();
+    end;
+
+    trigger OnAfterGetCurrRecord()
+    begin
+        LoadClaudeDescription();
+    end;
+
     var
         ClaudeDescription: Text;
 
+    local procedure LoadClaudeDescription()
+    var
+        ClaudeDescriptionInStream: InStream;
+        TypeHelper: Codeunit "Type Helper";
+    begin
+        Clear(ClaudeDescription);
+        Rec.CalcFields("Claude Description");
+        Rec."Claude Description".CreateInStream(ClaudeDescriptionInStream, TextEncoding::UTF8);
+        ClaudeDescription := TypeHelper.TryReadAsTextWithSepAndFieldErrMsg(ClaudeDescriptionInStream, TypeHelper.LFSeparator(), 'Claude Description');
+    end;
 
 }
 
