@@ -21,14 +21,14 @@
     {
       "id" : "754368ed-2446-4ced-afb2-c693c70dc5cb",
       "name" : "TigerPak - Email Processor",
-      "version" : "26.6.16.1",
+      "version" : "28.10.5.2",
       "publisher" : "Wild-Tech"
       }
       ,
      {
       "id" : "2cac2e2b-e84d-4770-8dcd-0aa40c8238b4",
       "name" : "Tigerpak-Reports",
-      "version" : "26.6.16.1",
+      "version" : "28.10.5.0",
       "publisher" : "Wild-Tech"
       },       
      {
@@ -48,20 +48,20 @@
     {
       "id" : "d36f1fab-93da-4ce2-8393-f683804f236d",
       "name" : "IA D365 BC Pages_1002",
-      "version" : "2.0.14.4",
+      "version" : "3.0.3.0",
       "publisher" : "Netstock"
       }
 ,
     {
       "id" : "6da8dd2f-e698-461f-9147-8e404244dd85",
       "name" : " Continia Document Capture",
-      "version" : "27.1.0.243474",
+      "version" : "29.1.0.246775",
       "publisher" : "Continia Software"
       },
        {
       "id" : "a5727ce6-368c-49e2-84cb-1a6052f0551c",
       "name" : " Tasklet Mobile WMS",
-      "version" : "5.59.260.268",
+      "version" : "5.69.280.288",
       "publisher" : "Tasklet Factory"
       }
 
