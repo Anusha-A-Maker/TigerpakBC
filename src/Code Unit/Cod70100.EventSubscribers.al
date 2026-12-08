@@ -284,9 +284,14 @@ codeunit 70100 "EventSubscribers1"
                 SalesInvoiceline2.Modify();
             until SalesInvoiceline2.Next() = 0;
 
-
-
+        Salesinvoiceheader2.SetRange("Order No.", SalesHeader."No.");
+        if Salesinvoiceheader2.Findfirst() then begin
+            Salesheader."Claude Description" := Salesinvoiceheader2."Claude Description";
+        end;
     end;
+
+
+
 
     procedure UpdatePickDuration()
     var
