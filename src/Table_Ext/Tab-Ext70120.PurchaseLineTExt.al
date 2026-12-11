@@ -13,11 +13,11 @@ tableextension 70120 "Purchase Line TExt" extends "Purchase Line"
             DataClassification = ToBeClassified;
         }
 
-        field(70111; "Item Category Group"; Option)
+        field(70111; "Item Category Group"; Text[100])
         {
             Caption = 'Item Category Group';
             DataClassification = ToBeClassified;
-            OptionMembers = " ","Adhesive & Wrapping Solutions","Primary Packaging Materials","Shipping & Protective Solutions","Industrial & Workplace Essentials";
+            TableRelation = "Item Category Group List".Name;
 
         }
     }

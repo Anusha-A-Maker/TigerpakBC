@@ -34,35 +34,35 @@ pageextension
         //     }
         // }
 
-        addbefore("VAT Prod. Posting Group")
-        {
-            field("Gen. Prod. Posting Group New"; Rec."Gen. Prod. Posting Group new")
-            {
-                ApplicationArea = All;
-                Caption = 'Gen. Prod. Posting Group New';
-                ToolTip = 'Gen. Prod. Posting Group New';
-                Editable = true;
-                Enabled = true;
-                Visible = true;
-                // trigger OnLookup(var Text: Text): Boolean
-                // var
-                //     GenProdPostingGroup: Record "Gen. Product Posting Group";
-                // begin
-                //     GenProdPostingGroup.SetRange("Item Category Group", Rec."Item Category Group");
+        // addbefore("VAT Prod. Posting Group")
+        // {
+        //     field("Gen. Prod. Posting Group New"; Rec."Gen. Prod. Posting Group new")
+        //     {
+        //         ApplicationArea = All;
+        //         Caption = 'Gen. Prod. Posting Group New';
+        //         ToolTip = 'Gen. Prod. Posting Group New';
+        //         Editable = true;
+        //         Enabled = true;
+        //         Visible = true;
+        //         // trigger OnLookup(var Text: Text): Boolean
+        //         // var
+        //         //     GenProdPostingGroup: Record "Gen. Product Posting Group";
+        //         // begin
+        //         //     GenProdPostingGroup.SetRange("Item Category Group", Rec."Item Category Group");
 
-                //     //GenProdPostingGroup.GetSet(true);
-                //     //if GenProdPostingGroup.FindFirst() then begin
-                //     if page.RunModal(Page::"Gen. Product Posting Groups", GenProdPostingGroup) = Action::LookupOK then begin
-                //         Rec."Gen. Prod. Posting Group" := GenProdPostingGroup."Code";
-                //     end;
-                // end;
-                //TableRelation = "Gen. Product Posting Group".code where("Item Category Group" = field("Item Category Group"));
-            }
-        }
+        //         //     //GenProdPostingGroup.GetSet(true);
+        //         //     //if GenProdPostingGroup.FindFirst() then begin
+        //         //     if page.RunModal(Page::"Gen. Product Posting Groups", GenProdPostingGroup) = Action::LookupOK then begin
+        //         //         Rec."Gen. Prod. Posting Group" := GenProdPostingGroup."Code";
+        //         //     end;
+        //         // end;
+        //         //TableRelation = "Gen. Product Posting Group".code where("Item Category Group" = field("Item Category Group"));
+        //     }
+        // }
 
         modify("Gen. Prod. Posting Group")
         {
-            Visible = false;
+            Visible = true;
             //TableRelation = "Gen. Product Posting Group".code where("Item Category Group" = field("Item Category Group"));
         }
 

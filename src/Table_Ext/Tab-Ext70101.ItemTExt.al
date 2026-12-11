@@ -132,12 +132,13 @@ tableextension 70101 "Item_T-Ext" extends Item
             FieldClass = FlowField;
         }
 
-        field(70111; "Item Category Group"; Option)
+        field(70111; "Item Category Group"; Text[100])
         {
+
             Caption = 'Item Category Group';
             DataClassification = ToBeClassified;
-            OptionMembers = " ","Adhesive & Wrapping Solutions","Primary Packaging Materials","Shipping & Protective Solutions","Industrial & Workplace Essentials";
-
+            // OptionMembers = " ","Adhesive & Wrapping Solutions","Primary Packaging Materials","Shipping & Protective Solutions","Industrial & Workplace Essentials";
+            TableRelation = "Item Category Group List".Name;
         }
 
         // modify("Gen. Prod. Posting Group")
@@ -155,21 +156,21 @@ tableextension 70101 "Item_T-Ext" extends Item
 
         }
 
-        field(70113; "Gen. Prod. Posting Group New"; Code[20])
-        {
-            Caption = 'Gen. Prod. Posting Group';
-            DataClassification = ToBeClassified;
-            TableRelation = "Gen. Product Posting Group".code where("Item Category Group" = field("Item Category Group"));
+        // field(70113; "Gen. Prod. Posting Group New"; Code[20])
+        // {
+        //     Caption = 'Gen. Prod. Posting Group';
+        //     DataClassification = ToBeClassified;
+        //     TableRelation = "Gen. Product Posting Group".code where("Item Category Group" = field("Item Category Group"));
 
-            trigger OnValidate()
-            var
-                GenProdPostingGroup: Record "Gen. Product Posting Group";
-            begin
-                // GenProdPostingGroup.get(rec."Gen. Prod. Posting Group New");
-                // if GenProdPostingGroup.FindFirst() then
-                Validate("Gen. Prod. Posting Group", "Gen. Prod. Posting Group New");
-            end;
-        }
+        //     trigger OnValidate()
+        //     var
+        //         GenProdPostingGroup: Record "Gen. Product Posting Group";
+        //     begin
+        //         // GenProdPostingGroup.get(rec."Gen. Prod. Posting Group New");
+        //         // if GenProdPostingGroup.FindFirst() then
+        //         Validate("Gen. Prod. Posting Group", "Gen. Prod. Posting Group New");
+        //     end;
+        // }
 
         field(70114; "Provisional Cost%"; Decimal)
         {

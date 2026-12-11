@@ -552,8 +552,8 @@ report 70100 "TP Customer Statistics"
         BlockedDaysSince: Integer;
         ItemCode: Code[20];
         TotalSalesAmt: Decimal;
-        ItemCategoryCode: Option " ","Adhesive & Wrapping Solutions","Primary Packaging Materials","Shipping & Protective Solutions","Industrial & Workplace Essentials";
-
+        //ItemCategoryCode: Option " ","Adhesive & Wrapping Solutions","Primary Packaging Materials","Shipping & Protective Solutions","Industrial & Workplace Essentials";
+        ItemCategoryCode: Text[100];
         WorkDateParam: Date;
         DaysWithoutSales: Integer;
         TopN: Integer;

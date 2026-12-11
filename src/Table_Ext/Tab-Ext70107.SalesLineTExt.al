@@ -62,11 +62,11 @@ tableextension 70107 "Sales Line TExt" extends "Sales Line"
             Editable = false;
             CalcFormula = exist("Warehouse Activity Line" where("Source No." = FIELD("Document No.")));
         }
-        field(70102; "Item Category Group"; Option)
+        field(70102; "Item Category Group"; Text[100])
         {
             Caption = 'Item Category Group';
             DataClassification = ToBeClassified;
-            OptionMembers = " ","Adhesive & Wrapping Solutions","Primary Packaging Materials","Shipping & Protective Solutions","Industrial & Workplace Essentials";
+            TableRelation = "Item Category Group List".Name;
         }
         field(70200; "Annualized Quote Figure"; Integer)
         {
