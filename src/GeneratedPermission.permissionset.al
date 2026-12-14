@@ -45,5 +45,7 @@ permissionset 70101 GeneratedPermtp
         page "UN Number_DG" = X,
         tabledata "GIT Availability" = RIMD,
         table "GIT Availability" = X,
-        page "GIT Availability" = X;
+        page "GIT Availability" = X,
+        tabledata "CDC Document" = R,
+        tabledata "CDC Document Value" = R;
 }
