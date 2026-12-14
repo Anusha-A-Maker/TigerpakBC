@@ -21,6 +21,7 @@ permissionset 70101 GeneratedPermtp
         page "TP Sales Invoiced API TS" = X,
         page "TP Salesorder Timestamps" = X,
         page TPcustLedgerEntriesTimestamps = X,
+        query "Continia Doc Values" = X,
         tabledata "Dangerous Goods" = RIMD,
         tabledata Hazchem_DG = RIMD,
         tabledata "Package Type_DG" = RIMD,
@@ -45,5 +46,7 @@ permissionset 70101 GeneratedPermtp
         page "UN Number_DG" = X,
         tabledata "GIT Availability" = RIMD,
         table "GIT Availability" = X,
-        page "GIT Availability" = X;
+        page "GIT Availability" = X,
+        tabledata "CDC Document" = R,
+        tabledata "CDC Document Value" = R;
 }
