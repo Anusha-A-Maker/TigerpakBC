@@ -282,6 +282,14 @@ tableextension 70101 "Item_T-Ext" extends Item
             DataClassification = ToBeClassified;
         }
 
+        field(70500; "TP_Classification"; Option)
+        {
+            Caption = 'Classification';
+            DataClassification = ToBeClassified;
+            OptionMembers = NORMAL,ONEOFF,OVERSTOCK,"INTERNAL ADMIN CODE",NEWCODE,DISCONTINUED,"SLOW MOVER","COMPONENT CODE";
+
+        }
+
 
     }
     trigger OnInsert()
