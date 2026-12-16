@@ -47,5 +47,12 @@ permissionset 70101 GeneratedPermtp
         table "GIT Availability" = X,
         page "GIT Availability" = X,
         tabledata "CDC Document" = R,
-        tabledata "CDC Document Value" = R;
+        tabledata "CDC Document Value" = R,
+        tabledata "Item Category Group List" = RIMD,
+        table "Item Category Group List" = X,
+        report "US Expiry Date Audit" = X,
+        codeunit "Lot Info Events Handler" = X,
+        codeunit "Purchase Receipt API" = X,
+        page "Item Category Group List" = X,
+        query "Continia Doc Values" = X;
 }

@@ -20,20 +20,20 @@ pageextension 70120 "Item List Ext" extends "Item List"
                 ApplicationArea = All;
             }
         }
-        addafter("Item Category Code")
-        {
-            field("Item Category Group"; Rec."Item Category Group")
-            {
-                Caption = 'Item Category Group';
-                ApplicationArea = All;
-            }
-            field("Exclude-Plytix"; Rec."Exclude-Plytix")  //Exclude-Plytix field added to Item list page for Web Services ItemsAzure- Tommy
-            {
-                Caption = 'Exclude-Plytix';
-                ApplicationArea = All;
-            }
+        // addafter("Item Category Code")
+        // {
+        //     field("Item Category Group"; Rec."Item Category Group")
+        //     {
+        //         Caption = 'Item Category Group';
+        //         ApplicationArea = All;
+        //     }
+        //     field("Exclude-Plytix"; Rec."Exclude-Plytix")  //Exclude-Plytix field added to Item list page for Web Services ItemsAzure- Tommy
+        //     {
+        //         Caption = 'Exclude-Plytix';
+        //         ApplicationArea = All;
+        //     }
 
-        }
+        // }
 
         addafter("Vendor No.")  // fields added to Item list page for Web Services - Greg
         {

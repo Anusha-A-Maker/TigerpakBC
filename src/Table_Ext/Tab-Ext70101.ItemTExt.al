@@ -132,12 +132,12 @@ tableextension 70101 "Item_T-Ext" extends Item
             FieldClass = FlowField;
         }
 
-        field(70111; "Item Category Group"; Option)
+        field(70111; "Item Category Group"; Text[100])
         {
             Caption = 'Item Category Group';
             DataClassification = ToBeClassified;
-            OptionMembers = " ","Adhesive & Wrapping Solutions","Primary Packaging Materials","Shipping & Protective Solutions","Industrial & Workplace Essentials";
-
+            // OptionMembers = " ","Adhesive & Wrapping Solutions","Primary Packaging Materials","Shipping & Protective Solutions","Industrial & Workplace Essentials";
+            TableRelation = "Item Category Group List".Name;
         }
 
         // modify("Gen. Prod. Posting Group")

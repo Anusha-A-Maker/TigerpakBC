@@ -8,15 +8,15 @@ pageextension 70126 "Gen. Product Posting GroupsExt" extends "Gen. Product Posti
     {
         addafter("Def. VAT Prod. Posting Group")
         {
-            field("Item Category Group"; Rec."Item Category Group")
-            {
-                ApplicationArea = All;
-                Caption = 'Item Category Group';
-                ToolTip = 'Item Category Group';
-                Editable = true;
-                Enabled = true;
-                Visible = true;
-            }
+            // field("Item Category Group"; Rec."Item Category Group")
+            // {
+            //     ApplicationArea = All;
+            //     Caption = 'Item Category Group';
+            //     ToolTip = 'Item Category Group';
+            //     Editable = true;
+            //     Enabled = true;
+            //     Visible = true;
+            // }
         }
     }
 }
