@@ -57,15 +57,18 @@ tableextension 70101 "Item_T-Ext" extends Item
         }
 
 
-        modify(Classification)
-        {
-            trigger OnAfterValidate()
-            begin
-                if Rec.Classification = rec.Classification::DISCONTINUED then
-                    Rec."IA_Custom002" := rec.IA_Custom002::"Obsolete (O)"
+        // modify(Classification)
+        // {
+        //     trigger OnAfterValidate()
+        //     begin
+        //         if Rec.Classification = rec.Classification::DISCONTINUED then
+        //             Rec."IA_Custom002" := rec.IA_Custom002::"Obsolete (O)"
 
-            end;
-        }
+        //     end;
+        // }
+
+
+
         field(70106; Inventory_SYD; Decimal)
         {
             CalcFormula = sum("Item Ledger Entry".Quantity where("Item No." = field("No."),
@@ -282,12 +285,37 @@ tableextension 70101 "Item_T-Ext" extends Item
             DataClassification = ToBeClassified;
         }
 
-        field(70500; "TP_Classification"; Option)
+        field(70500; "TP_Classification"; Option)  // WT's field Classification is removed and added new field TP_Classification for our internal maintenance - Justin
         {
             Caption = 'Classification';
             DataClassification = ToBeClassified;
-            OptionMembers = NORMAL,ONEOFF,OVERSTOCK,"INTERNAL ADMIN CODE",NEWCODE,DISCONTINUED,"SLOW MOVER","COMPONENT CODE";
+            OptionMembers = NORMAL,ONEOFF,OVERSTOCK,"INTERNAL ADMIN CODE",NEWCODE,DISCONTINUED,"SLOW MOVER","COMPONENT CODE","CATEGORY HOLD";
 
+            Trigger OnValidate()
+            begin
+                if Rec.TP_Classification = rec.TP_Classification::DISCONTINUED then begin
+                    Rec."IA_Custom002" := rec.IA_Custom002::"Obsolete (O)";
+                    Rec."Purchasing Blocked" := true;
+                end;
+
+                if Rec.TP_Classification = Rec.TP_Classification::"CATEGORY HOLD" then begin
+                    Rec."Purchasing Blocked" := true;
+                    Rec."Sales Blocked" := true;
+
+                end;
+
+            end;
+
+        }
+
+        modify(TP_Classification)
+        {
+            trigger OnAfterValidate()
+            begin
+                if Rec.TP_Classification = rec.TP_Classification::DISCONTINUED then
+                    Rec."IA_Custom002" := rec.IA_Custom002::"Obsolete (O)"
+
+            end;
         }
 
 

@@ -14,11 +14,24 @@ pageextension
                 Enabled = true;
                 Visible = true;
 
+            }
 
-
+            field("TP_Classification"; Rec."TP_Classification")
+            {
+                ApplicationArea = All;
+                Caption = 'Classification';
+                ToolTip = 'Classification';
+                Editable = true;
+                Enabled = true;
+                Visible = true;
             }
 
         }
+        modify(Classification)
+        {
+            Visible = false;
+        }
+
 
         // addafter(Classification) //Tommy Request - 18/09/2026 // Commented on Justin's request 02/12/2026
         // {
