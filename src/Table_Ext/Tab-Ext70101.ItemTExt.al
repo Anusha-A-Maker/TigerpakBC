@@ -287,7 +287,7 @@ tableextension 70101 "Item_T-Ext" extends Item
 
         field(70500; "TP_Classification"; Option)  // WT's field Classification is removed and added new field TP_Classification for our internal maintenance - Justin
         {
-            Caption = 'Classification';
+            Caption = 'TP_Classification';
             DataClassification = ToBeClassified;
             OptionMembers = NORMAL,ONEOFF,OVERSTOCK,"INTERNAL ADMIN CODE",NEWCODE,DISCONTINUED,"SLOW MOVER","COMPONENT CODE","CATEGORY HOLD";
 
@@ -296,13 +296,21 @@ tableextension 70101 "Item_T-Ext" extends Item
                 if Rec.TP_Classification = rec.TP_Classification::DISCONTINUED then begin
                     Rec."IA_Custom002" := rec.IA_Custom002::"Obsolete (O)";
                     Rec."Purchasing Blocked" := true;
-                end;
+                    Rec."Sales Blocked" := false;
+                end
+                else
 
-                if Rec.TP_Classification = Rec.TP_Classification::"CATEGORY HOLD" then begin
-                    Rec."Purchasing Blocked" := true;
-                    Rec."Sales Blocked" := true;
+                    if Rec.TP_Classification = Rec.TP_Classification::"CATEGORY HOLD" then begin
+                        Rec."Purchasing Blocked" := true;
+                        Rec."Sales Blocked" := true;
 
-                end;
+                    end
+
+                    else begin
+
+                        Rec."Purchasing Blocked" := false;
+                        Rec."Sales Blocked" := false;
+                    end;
 
             end;
 

@@ -20,7 +20,7 @@ pageextension
             {
                 ApplicationArea = All;
                 Caption = 'Classification';
-                ToolTip = 'Classification';
+                ToolTip = 'TP_Classification';
                 Editable = true;
                 Enabled = true;
                 Visible = true;

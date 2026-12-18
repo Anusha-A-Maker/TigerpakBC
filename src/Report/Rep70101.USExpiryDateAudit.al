@@ -64,9 +64,9 @@ report 70101 "US Expiry Date Audit"
                 if Item."US-Expiry Date" = 0D then
                     exit;
 
-                Item."Purchasing Blocked" := IsExpiryWithinThreshold;
-                Item."Expired/Cancelled" := IsExpiryWithinThreshold;
-                Item.Modify(true);
+                // Item."Purchasing Blocked" := IsExpiryWithinThreshold;
+                // Item."Expired/Cancelled" := IsExpiryWithinThreshold;
+                // Item.Modify(true);
 
 
                 IsExpiryWithinThreshold :=
