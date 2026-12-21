@@ -12,6 +12,11 @@ reportextension 70102 "TPCourierLabel QLD Ext" extends "TPCourierLabel QLD"
 
             }
 
+            column(ReceiveTime; RecTime)
+            {
+
+            }
+
         }
         modify("Sales Invoice Header")
         {
@@ -21,6 +26,7 @@ reportextension 70102 "TPCourierLabel QLD Ext" extends "TPCourierLabel QLD"
                 if Customer.get("Sales Invoice Header"."Sell-to Customer No.") then begin
 
                     XmasTradingHours := Customer."Xmas Trading Hours";
+                    RecTime := Customer."Receive Times";
                 end;
             end;
         }
@@ -29,4 +35,5 @@ reportextension 70102 "TPCourierLabel QLD Ext" extends "TPCourierLabel QLD"
     var
         XmasTradingHours: Text[100];
         Customer: Record Customer;
+        RecTime: Text[100];
 }

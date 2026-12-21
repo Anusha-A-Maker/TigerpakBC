@@ -11,6 +11,10 @@ reportextension 70103 "DirectConsignmentLabel Ext" extends DirectConsignmentLabe
             {
 
             }
+            column(ReceiveTime; RecTime)
+            {
+
+            }
 
         }
         modify("Sales Invoice Header")
@@ -21,6 +25,7 @@ reportextension 70103 "DirectConsignmentLabel Ext" extends DirectConsignmentLabe
                 if Customer.get("Sales Invoice Header"."Sell-to Customer No.") then begin
 
                     XmasTradingHours := Customer."Xmas Trading Hours";
+                    RecTime := Customer."Receive Times";
                 end;
             end;
         }
@@ -38,7 +43,7 @@ reportextension 70103 "DirectConsignmentLabel Ext" extends DirectConsignmentLabe
     var
         XmasTradingHours: Text[100];
         Customer: Record Customer;
-
+        RecTime: Text[100];
 }
 
 

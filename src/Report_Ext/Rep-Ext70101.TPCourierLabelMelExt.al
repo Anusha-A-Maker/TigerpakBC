@@ -11,6 +11,10 @@ reportextension 70101 "TP Courier Label Mel Ext" extends "TP Courier Label Mel"
             {
 
             }
+            Column(ReceiveTime; RecTime)
+            {
+
+            }
 
         }
         modify("Sales Invoice Header")
@@ -21,6 +25,7 @@ reportextension 70101 "TP Courier Label Mel Ext" extends "TP Courier Label Mel"
                 if Customer.get("Sales Invoice Header"."Sell-to Customer No.") then begin
 
                     XmasTradingHours := Customer."Xmas Trading Hours";
+                    RecTime := Customer."Receive Times";
                 end;
             end;
         }
@@ -29,4 +34,5 @@ reportextension 70101 "TP Courier Label Mel Ext" extends "TP Courier Label Mel"
     var
         XmasTradingHours: Text[100];
         Customer: Record Customer;
+        RecTime: Text[100];
 }
