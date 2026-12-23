@@ -26,6 +26,12 @@ pageextension 70167 "Warehouse Shipment List Ext" extends "Warehouse Shipment Li
                 ApplicationArea = All;
                 Caption = 'Pick Created.';
             }
+
+            field("Created By Name"; Rec."Created By Name")
+            {
+                ApplicationArea = All;
+                Caption = 'Created By Name';
+            }
         }
     }
 }
